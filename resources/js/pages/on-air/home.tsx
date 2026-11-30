@@ -83,10 +83,6 @@ export default function OnAirHome({
         ? navLinks
         : navLinks.filter((link) => !inputSectionHrefs.has(link.href));
 
-    const visiblePartOfShow = showInputSections
-        ? partOfShow
-        : partOfShow.filter((item) => !inputSectionHrefs.has(item.href));
-
     useEffect(() => {
         setStats(initialStats);
         setViewerCount(initialViewerCount);
@@ -222,24 +218,14 @@ export default function OnAirHome({
                     </div>
                 </section>
 
-                {visiblePartOfShow.length > 0 ? (
+                {showInputSections ? (
                     <section className="relative border-t border-white/10 px-5 py-4 sm:px-6 sm:py-5 lg:px-10 lg:py-6">
                         <div className="mx-auto max-w-7xl text-left">
                             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--onair-green)] lg:pl-6 xl:pl-8">
                                 Be part of the show
                             </p>
-                            <div
-                                className={`mt-4 grid gap-4 sm:grid-cols-2 lg:mt-5 lg:gap-0 ${
-                                    visiblePartOfShow.length >= 4
-                                        ? 'lg:grid-cols-4'
-                                        : visiblePartOfShow.length === 3
-                                          ? 'lg:grid-cols-3'
-                                          : visiblePartOfShow.length === 2
-                                            ? 'lg:grid-cols-2'
-                                            : 'lg:grid-cols-1'
-                                }`}
-                            >
-                                {visiblePartOfShow.map((item, index) => (
+                            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-5 lg:grid-cols-4 lg:gap-0">
+                                {partOfShow.map((item, index) => (
                                     <div
                                         key={item.href}
                                         className={`flex h-full flex-col items-start text-left lg:px-6 xl:px-8 ${
