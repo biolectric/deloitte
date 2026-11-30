@@ -21,6 +21,8 @@ type Props = {
     canAdmin: boolean;
 };
 
+const inputSectionHrefs = new Set(['#verzoek', '#boodschap', '#nominatie']);
+
 const navLinks = [
     { href: '#update', label: 'Marcel Vanthilt' },
     { href: '#verzoek', label: 'Request a song' },
@@ -74,6 +76,16 @@ export default function OnAirHome({
 
     const [stats, setStats] = useState(initialStats);
     const [viewerCount, setViewerCount] = useState(initialViewerCount);
+    // Flip to true to show song / message / nomination input sections again.
+    const [showInputSections] = useState(false);
+
+    const visibleNavLinks = showInputSections
+        ? navLinks
+        : navLinks.filter((link) => !inputSectionHrefs.has(link.href));
+
+    const visiblePartOfShow = showInputSections
+        ? partOfShow
+        : partOfShow.filter((item) => !inputSectionHrefs.has(item.href));
 
     useEffect(() => {
         setStats(initialStats);
@@ -125,7 +137,7 @@ export default function OnAirHome({
                         />
                     </a>
                     <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-6 text-sm text-white/85 lg:flex">
-                        {navLinks.map((link) => (
+                        {visibleNavLinks.map((link) => (
                             <a
                                 key={link.href}
                                 href={link.href}
@@ -210,39 +222,51 @@ export default function OnAirHome({
                     </div>
                 </section>
 
-                <section className="relative border-t border-white/10 px-5 py-4 sm:px-6 sm:py-5 lg:px-10 lg:py-6">
-                    <div className="mx-auto max-w-7xl text-left">
-                        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--onair-green)] lg:pl-6 xl:pl-8">
-                            Be part of the show
-                        </p>
-                        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-5 lg:grid-cols-4 lg:gap-0">
-                            {partOfShow.map((item, index) => (
-                                <div
-                                    key={item.href}
-                                    className={`flex h-full flex-col items-start text-left lg:px-6 xl:px-8 ${
-                                        index > 0 ? 'lg:border-l lg:border-white/15' : ''
-                                    }`}
-                                >
-                                    <p className="text-3xl font-bold leading-none text-[var(--onair-green)] sm:text-4xl">
-                                        {item.number}
-                                    </p>
-                                    <h2 className="mt-2 text-base font-semibold text-white sm:text-lg">
-                                        {item.title}
-                                    </h2>
-                                    <p className="mt-1.5 grow text-sm leading-relaxed text-white/60">
-                                        {item.body}
-                                    </p>
-                                    <a
-                                        href={item.href}
-                                        className="mt-3 inline-flex items-center justify-center border border-[var(--onair-green)] px-3 py-2 text-sm font-semibold text-[var(--onair-green)] transition hover:bg-[var(--onair-green)] hover:text-[var(--onair-ink)]"
+                {visiblePartOfShow.length > 0 ? (
+                    <section className="relative border-t border-white/10 px-5 py-4 sm:px-6 sm:py-5 lg:px-10 lg:py-6">
+                        <div className="mx-auto max-w-7xl text-left">
+                            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--onair-green)] lg:pl-6 xl:pl-8">
+                                Be part of the show
+                            </p>
+                            <div
+                                className={`mt-4 grid gap-4 sm:grid-cols-2 lg:mt-5 lg:gap-0 ${
+                                    visiblePartOfShow.length >= 4
+                                        ? 'lg:grid-cols-4'
+                                        : visiblePartOfShow.length === 3
+                                          ? 'lg:grid-cols-3'
+                                          : visiblePartOfShow.length === 2
+                                            ? 'lg:grid-cols-2'
+                                            : 'lg:grid-cols-1'
+                                }`}
+                            >
+                                {visiblePartOfShow.map((item, index) => (
+                                    <div
+                                        key={item.href}
+                                        className={`flex h-full flex-col items-start text-left lg:px-6 xl:px-8 ${
+                                            index > 0 ? 'lg:border-l lg:border-white/15' : ''
+                                        }`}
                                     >
-                                        {item.cta}
-                                    </a>
-                                </div>
-                            ))}
+                                        <p className="text-3xl font-bold leading-none text-[var(--onair-green)] sm:text-4xl">
+                                            {item.number}
+                                        </p>
+                                        <h2 className="mt-2 text-base font-semibold text-white sm:text-lg">
+                                            {item.title}
+                                        </h2>
+                                        <p className="mt-1.5 grow text-sm leading-relaxed text-white/60">
+                                            {item.body}
+                                        </p>
+                                        <a
+                                            href={item.href}
+                                            className="mt-3 inline-flex items-center justify-center border border-[var(--onair-green)] px-3 py-2 text-sm font-semibold text-[var(--onair-green)] transition hover:bg-[var(--onair-green)] hover:text-[var(--onair-ink)]"
+                                        >
+                                            {item.cta}
+                                        </a>
+                                    </div>
+                                ))}
+                            </div>
                         </div>
-                    </div>
-                </section>
+                    </section>
+                ) : null}
             </div>
 
             <Section
@@ -253,30 +277,34 @@ export default function OnAirHome({
                 <AnnouncementPlayer url={announcementVideoUrl} />
             </Section>
 
-            <Section
-                id="verzoek"
-                eyebrow="Request a song"
-                title="Tell us what song you would like to hear."
-            >
-                <SongForm />
-            </Section>
+            {showInputSections ? (
+                <>
+                    <Section
+                        id="verzoek"
+                        eyebrow="Request a song"
+                        title="Tell us what song you would like to hear."
+                    >
+                        <SongForm />
+                    </Section>
 
-            <Section
-                id="boodschap"
-                eyebrow="Send a message"
-                title="Compliment a colleague or share your story!"
-                intro="We want to hear from you! Give a shout-out to your team or let us know what your resolutions are!"
-            >
-                <MessageForm />
-            </Section>
+                    <Section
+                        id="boodschap"
+                        eyebrow="Send a message"
+                        title="Compliment a colleague or share your story!"
+                        intro="We want to hear from you! Give a shout-out to your team or let us know what your resolutions are!"
+                    >
+                        <MessageForm />
+                    </Section>
 
-            <Section
-                id="nominatie"
-                eyebrow="Person of the Year"
-                title="Nominate your T&L Person of the Year!"
-            >
-                <NominationForm />
-            </Section>
+                    <Section
+                        id="nominatie"
+                        eyebrow="Person of the Year"
+                        title="Nominate your T&L Person of the Year!"
+                    >
+                        <NominationForm />
+                    </Section>
+                </>
+            ) : null}
 
             <Section
                 id="calendar"
