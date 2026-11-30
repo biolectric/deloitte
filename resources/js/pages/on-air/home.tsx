@@ -2,13 +2,14 @@ import { Head, Link, usePage } from '@inertiajs/react';
 import { useEffect, useState, type ReactNode } from 'react';
 
 import { AdventCalendar } from '@/components/on-air/AdventCalendar';
-import { AnnouncementPlayer } from '@/components/on-air/AnnouncementPlayer';
+import { ChatboxForm } from '@/components/on-air/ChatboxForm';
 import { Countdown } from '@/components/on-air/Countdown';
 import { FestiveAtmosphere } from '@/components/on-air/FestiveAtmosphere';
 import { MessageForm } from '@/components/on-air/MessageForm';
 import { NextSectionButton } from '@/components/on-air/NextSectionButton';
 import { NominationForm } from '@/components/on-air/NominationForm';
 import { SongForm } from '@/components/on-air/SongForm';
+import { WinoPlayer } from '@/components/on-air/WinoPlayer';
 import { deloitteLogoUrl, legalLogoUrl, logoUrl } from '@/lib/brand';
 import type { AdventDoorItem, LiveFeedResponse, OnAirStats } from '@/types/on-air';
 
@@ -24,11 +25,12 @@ type Props = {
 const inputSectionHrefs = new Set(['#verzoek', '#boodschap', '#nominatie']);
 
 const navLinks = [
-    { href: '#update', label: 'Marcel Vanthilt' },
+    { href: '#update', label: 'Live stream' },
     { href: '#verzoek', label: 'Request a song' },
     { href: '#boodschap', label: 'Send a message' },
     { href: '#nominatie', label: 'Person of the Year' },
     { href: '#calendar', label: 'Countdown calendar' },
+    { href: '#chatbox', label: 'Chatbox' },
 ] as const;
 
 const partOfShow = [
@@ -257,10 +259,10 @@ export default function OnAirHome({
 
             <Section
                 id="update"
-                eyebrow="Marcel Vanthilt"
-                title="A message from our host: Marcel Vanthilt"
+                eyebrow="Live stream"
+                title="T&L Tune In — live"
             >
-                <AnnouncementPlayer url={announcementVideoUrl} />
+                <WinoPlayer />
             </Section>
 
             {showInputSections ? (
@@ -298,6 +300,14 @@ export default function OnAirHome({
                 title="Come back every day to find a new surprise."
             >
                 <AdventCalendar doors={adventDoors} previewMode={canAdmin} />
+            </Section>
+
+            <Section
+                id="chatbox"
+                eyebrow="T&L Tune In Chatbox"
+                title="Request a song, send a message or guess what the Sound of T&L could be."
+            >
+                <ChatboxForm />
             </Section>
 
             <footer className="relative z-10 border-t border-[var(--onair-green)]/15 px-6 py-10 text-sm text-white/40 lg:px-10">

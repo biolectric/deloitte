@@ -51,6 +51,7 @@ class HandleInertiaRequests extends Middleware
                 'success' => $request->session()->get('success'),
                 'song_success' => $request->session()->get('song_success'),
                 'message_success' => $request->session()->get('message_success'),
+                'chat_success' => $request->session()->get('chat_success'),
                 'wish_success' => $request->session()->get('wish_success'),
             ],
 

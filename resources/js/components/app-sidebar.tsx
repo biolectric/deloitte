@@ -4,6 +4,7 @@ import {
     ExternalLink,
     LayoutGrid,
     MessageSquareText,
+    MessagesSquare,
     Music2,
     Users,
     Video,
@@ -39,6 +40,11 @@ const mainNavItems: NavItem[] = [
         title: 'Messages',
         href: '/dashboard/messages',
         icon: MessageSquareText,
+    },
+    {
+        title: 'Chatbox',
+        href: '/dashboard/chat',
+        icon: MessagesSquare,
     },
     {
         title: 'Announcement',

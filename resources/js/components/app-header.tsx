@@ -5,6 +5,7 @@ import {
     LayoutGrid,
     Menu,
     MessageSquareText,
+    MessagesSquare,
     Music2,
     Search,
     Users,
@@ -66,6 +67,11 @@ const mainNavItems: NavItem[] = [
         title: 'Messages',
         href: '/dashboard/messages',
         icon: MessageSquareText,
+    },
+    {
+        title: 'Chatbox',
+        href: '/dashboard/chat',
+        icon: MessagesSquare,
     },
     {
         title: 'Announcement',
