@@ -20,6 +20,18 @@ test('advent door unlocks on and after unlock date', function () {
         ->and($door->isUnlocked(Carbon::parse('2026-12-06')))->toBeTrue();
 });
 
+test('day one is always unlocked for the event start', function () {
+    $door = AdventDoor::query()->create([
+        'day' => 1,
+        'title' => 'Day one',
+        'body' => 'Open now',
+        'unlock_date' => '2026-12-01',
+    ]);
+
+    expect($door->isUnlocked(Carbon::parse('2026-11-30')))->toBeTrue()
+        ->and($door->isUnlocked(Carbon::parse('2026-12-01')))->toBeTrue();
+});
+
 test('admins can upload a door cover and a surprise', function () {
     Storage::fake('public');
 

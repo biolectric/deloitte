@@ -35,6 +35,11 @@ class AdventDoor extends Model
 
     public function isUnlocked(?Carbon $now = null): bool
     {
+        // Day 1 opens with the event; later doors unlock one per day.
+        if ($this->day === 1) {
+            return true;
+        }
+
         $now ??= now();
 
         return $this->unlock_date->copy()->startOfDay()->lte($now->copy()->startOfDay());

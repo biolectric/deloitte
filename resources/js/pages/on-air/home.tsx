@@ -3,7 +3,6 @@ import { useEffect, useState, type ReactNode } from 'react';
 
 import { AdventCalendar } from '@/components/on-air/AdventCalendar';
 import { ChatboxForm } from '@/components/on-air/ChatboxForm';
-import { Countdown } from '@/components/on-air/Countdown';
 import { FestiveAtmosphere } from '@/components/on-air/FestiveAtmosphere';
 import { MessageForm } from '@/components/on-air/MessageForm';
 import { NextSectionButton } from '@/components/on-air/NextSectionButton';
@@ -29,8 +28,8 @@ const navLinks = [
     { href: '#verzoek', label: 'Request a song' },
     { href: '#boodschap', label: 'Send a message' },
     { href: '#nominatie', label: 'Person of the Year' },
-    { href: '#calendar', label: 'Countdown calendar' },
     { href: '#chatbox', label: 'Chatbox' },
+    { href: '#calendar', label: 'Countdown calendar' },
 ] as const;
 
 const partOfShow = [
@@ -67,8 +66,6 @@ const partOfShow = [
 export default function OnAirHome({
     stats: initialStats,
     viewerCount: initialViewerCount,
-    announcementVideoUrl,
-    broadcastAt,
     adventDoors,
     canAdmin,
 }: Props) {
@@ -188,22 +185,12 @@ export default function OnAirHome({
                         </div>
 
                         <div className="order-2 min-w-0 text-left">
-                            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--onair-green)]">
-                                Live on 1 December
-                            </p>
-                            <h1 className="mt-2 text-3xl font-bold leading-[1.05] tracking-tight text-white sm:mt-3 sm:text-5xl lg:text-[3.25rem]">
+                            <h1 className="text-3xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[3.25rem]">
                                 T&L Tune In
                             </h1>
                             <p className="font-accent mt-2 text-lg italic text-white/90 sm:mt-3 sm:text-2xl">
-                                Let the countdown begin.
+                                The show has started — tune in.
                             </p>
-
-                            <div className="mt-5 flex flex-col items-start gap-3 sm:mt-6">
-                                <p className="text-xs uppercase tracking-[0.18em] text-white/45">
-                                    Countdown · as of 1 December
-                                </p>
-                                <Countdown target={broadcastAt} />
-                            </div>
 
                             <p className="mt-5 text-xs text-white/45 sm:mt-6">
                                 <span className="font-semibold tabular-nums text-[var(--onair-green)]">
@@ -295,19 +282,19 @@ export default function OnAirHome({
             ) : null}
 
             <Section
-                id="calendar"
-                eyebrow="Countdown calendar"
-                title="Come back every day to find a new surprise."
-            >
-                <AdventCalendar doors={adventDoors} previewMode={canAdmin} />
-            </Section>
-
-            <Section
                 id="chatbox"
                 eyebrow="T&L Tune In Chatbox"
                 title="Request a song, send a message or guess what the Sound of T&L could be."
             >
                 <ChatboxForm />
+            </Section>
+
+            <Section
+                id="calendar"
+                eyebrow="Countdown calendar"
+                title="Come back every day to find a new surprise."
+            >
+                <AdventCalendar doors={adventDoors} previewMode={canAdmin} />
             </Section>
 
             <footer className="relative z-10 border-t border-[var(--onair-green)]/15 px-6 py-10 text-sm text-white/40 lg:px-10">
