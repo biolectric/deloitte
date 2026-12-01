@@ -9,7 +9,6 @@ use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\ChatMessageController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
-use App\Http\Controllers\LiveFeedController;
 use App\Http\Controllers\MessageController;
 use App\Http\Controllers\OnAirEntryController;
 use App\Http\Controllers\SongRequestController;
@@ -24,7 +23,6 @@ Route::post('/enter', [OnAirEntryController::class, 'unlock'])
 
 Route::middleware('onair.entry')->group(function () {
     Route::get('/', HomeController::class)->name('home');
-    Route::get('/live', LiveFeedController::class)->name('live');
 
     Route::post('/songs', [SongRequestController::class, 'store'])
         ->middleware('throttle:20,1')

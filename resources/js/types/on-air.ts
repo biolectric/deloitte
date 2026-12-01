@@ -28,9 +28,3 @@ export type AdventDoorItem = {
     unlocked: boolean;
     date_unlocked: boolean;
 };
-
-export type LiveFeedResponse = {
-    songs: SongRequestItem[];
-    stats: OnAirStats;
-    viewer_count: number;
-};

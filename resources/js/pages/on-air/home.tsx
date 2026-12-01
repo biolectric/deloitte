@@ -1,5 +1,5 @@
 import { Head, Link, usePage } from '@inertiajs/react';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 
 import { AdventCalendar } from '@/components/on-air/AdventCalendar';
 import { ChatboxForm } from '@/components/on-air/ChatboxForm';
@@ -10,7 +10,7 @@ import { NominationForm } from '@/components/on-air/NominationForm';
 import { SongForm } from '@/components/on-air/SongForm';
 import { WinoPlayer } from '@/components/on-air/WinoPlayer';
 import { deloitteLogoUrl, legalLogoUrl, logoUrl } from '@/lib/brand';
-import type { AdventDoorItem, LiveFeedResponse, OnAirStats } from '@/types/on-air';
+import type { AdventDoorItem, OnAirStats } from '@/types/on-air';
 
 type Props = {
     stats: OnAirStats;
@@ -64,8 +64,8 @@ const partOfShow = [
 ] as const;
 
 export default function OnAirHome({
-    stats: initialStats,
-    viewerCount: initialViewerCount,
+    stats,
+    viewerCount,
     adventDoors,
     canAdmin,
 }: Props) {
@@ -73,47 +73,12 @@ export default function OnAirHome({
         auth?: { user?: { is_admin?: boolean } | null };
     };
 
-    const [stats, setStats] = useState(initialStats);
-    const [viewerCount, setViewerCount] = useState(initialViewerCount);
     // Flip to true to show song / message / nomination input sections again.
     const [showInputSections] = useState(false);
 
     const visibleNavLinks = showInputSections
         ? navLinks
         : navLinks.filter((link) => !inputSectionHrefs.has(link.href));
-
-    useEffect(() => {
-        setStats(initialStats);
-        setViewerCount(initialViewerCount);
-    }, [initialStats, initialViewerCount]);
-
-    useEffect(() => {
-        let active = true;
-
-        const poll = async () => {
-            try {
-                const response = await fetch('/live', {
-                    headers: { Accept: 'application/json' },
-                    credentials: 'same-origin',
-                });
-                if (!response.ok || !active) {
-                    return;
-                }
-                const data = (await response.json()) as LiveFeedResponse;
-                setStats(data.stats);
-                setViewerCount(data.viewer_count);
-            } catch {
-                // Keep last known state if polling fails.
-            }
-        };
-
-        void poll();
-        const id = window.setInterval(poll, 3000);
-        return () => {
-            active = false;
-            window.clearInterval(id);
-        };
-    }, []);
 
     return (
         <div className="on-air-page xmas-theme relative min-h-screen overflow-x-hidden bg-[var(--onair-ink)] text-white">
