@@ -228,8 +228,8 @@ export default function OnAirHome({
 
             <Section
                 id="update"
-                eyebrow="Message from our host"
-                title="A message from Marcel Vanthilt"
+                eyebrow="Full broadcast"
+                title="T&L Tune In — the complete show"
             >
                 <WinoPlayer />
             </Section>

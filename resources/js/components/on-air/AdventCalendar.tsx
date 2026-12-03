@@ -14,14 +14,6 @@ type Props = {
     previewMode?: boolean;
 };
 
-function isVideoMedia(mediaType: AdventDoorItem['media_type'], mediaUrl: string): boolean {
-    if (mediaType === 'video') {
-        return true;
-    }
-
-    return /\.(mp4|webm|mov|m4v|ogg)(\?|$)/i.test(mediaUrl);
-}
-
 export function AdventCalendar({ doors, previewMode = false }: Props) {
     const [openDay, setOpenDay] = useState<number | null>(null);
     const active = doors.find((door) => door.day === openDay) ?? null;
@@ -110,12 +102,10 @@ export function AdventCalendar({ doors, previewMode = false }: Props) {
 
                             {active.media_url ? (
                                 <div className="overflow-hidden rounded-lg border border-white/10 bg-black/40">
-                                    {isVideoMedia(active.media_type, active.media_url) ? (
+                                    {active.media_type === 'video' ? (
                                         <video
                                             className="aspect-video w-full object-contain"
                                             controls
-                                            playsInline
-                                            preload="metadata"
                                             src={active.media_url}
                                         />
                                     ) : (

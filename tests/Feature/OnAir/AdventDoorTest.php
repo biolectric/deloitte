@@ -63,19 +63,6 @@ test('admins can upload a door cover and a surprise', function () {
     Storage::disk('public')->assertExists($door->media_path);
 });
 
-test('resolved media type falls back to file extension for mis-tagged videos', function () {
-    $door = AdventDoor::query()->create([
-        'day' => 3,
-        'title' => 'Video day',
-        'body' => 'Body',
-        'media_path' => 'advent/surprise.mp4',
-        'media_type' => 'image',
-        'unlock_date' => '2026-12-03',
-    ]);
-
-    expect($door->resolvedMediaType())->toBe('video');
-});
-
 test('advent admin page exposes cover and surprise urls', function () {
     $admin = User::factory()->admin()->create();
     AdventDoor::query()->create([

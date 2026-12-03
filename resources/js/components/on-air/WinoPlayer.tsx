@@ -5,7 +5,7 @@ export function WinoPlayer() {
         <div className="relative w-full overflow-hidden border border-white/10 bg-black/40 pt-[56.25%]">
             <iframe
                 src={VIMEO_EMBED_SRC}
-                title="A message from Marcel Vanthilt"
+                title="T&L Tune In — the complete show"
                 allow="autoplay; fullscreen; picture-in-picture; encrypted-media; web-share"
                 referrerPolicy="strict-origin-when-cross-origin"
                 allowFullScreen

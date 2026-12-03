@@ -41,9 +41,7 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            // Relative so media always loads from the current host (e.g. tltunein.com),
-            // not the Forge default APP_URL domain.
-            'url' => rtrim((string) env('FILESYSTEM_PUBLIC_URL', '/storage'), '/'),
+            'url' => rtrim((string) env('APP_URL', 'http://localhost'), '/').'/storage',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,

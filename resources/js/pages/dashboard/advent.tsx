@@ -186,13 +186,10 @@ function AdventEditor({ door }: { door: AdventDoor }) {
 
                     {showCurrentMedia ? (
                         <div className="overflow-hidden rounded-md border border-input bg-muted/30">
-                            {door.media_type === 'video' ||
-                            /\.(mp4|webm|mov|m4v|ogg)(\?|$)/i.test(door.media_url ?? '') ? (
+                            {door.media_type === 'video' ? (
                                 <video
                                     className="aspect-video max-h-48 w-full object-contain"
                                     controls
-                                    playsInline
-                                    preload="metadata"
                                     src={door.media_url!}
                                 />
                             ) : (
