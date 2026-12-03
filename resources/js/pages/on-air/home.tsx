@@ -5,7 +5,6 @@ import { AdventCalendar } from '@/components/on-air/AdventCalendar';
 import { ChatboxForm } from '@/components/on-air/ChatboxForm';
 import { FestiveAtmosphere } from '@/components/on-air/FestiveAtmosphere';
 import { MessageForm } from '@/components/on-air/MessageForm';
-import { NextSectionButton } from '@/components/on-air/NextSectionButton';
 import { NominationForm } from '@/components/on-air/NominationForm';
 import { SongForm } from '@/components/on-air/SongForm';
 import { WinoPlayer } from '@/components/on-air/WinoPlayer';
@@ -20,17 +19,6 @@ type Props = {
     adventDoors: AdventDoorItem[];
     canAdmin: boolean;
 };
-
-const inputSectionHrefs = new Set(['#verzoek', '#boodschap', '#nominatie']);
-
-const navLinks = [
-    { href: '#update', label: 'Live stream' },
-    { href: '#verzoek', label: 'Request a song' },
-    { href: '#boodschap', label: 'Send a message' },
-    { href: '#nominatie', label: 'Person of the Year' },
-    { href: '#chatbox', label: 'Chatbox' },
-    { href: '#calendar', label: 'Countdown calendar' },
-] as const;
 
 const partOfShow = [
     {
@@ -78,25 +66,14 @@ export default function OnAirHome({
     // Flip to true to bring back hero / live stream / chatbox after the show.
     const [showShowSections] = useState(false);
 
-    const visibleNavLinks = navLinks.filter((link) => {
-        if (!showInputSections && inputSectionHrefs.has(link.href)) {
-            return false;
-        }
-        if (!showShowSections && (link.href === '#update' || link.href === '#chatbox')) {
-            return false;
-        }
-        return true;
-    });
-
     return (
         <div className="on-air-page xmas-theme relative min-h-screen overflow-x-hidden bg-[var(--onair-ink)] text-white">
             <Head title="T&L Tune In" />
 
             <FestiveAtmosphere />
-            <NextSectionButton />
 
-            <header className="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-[var(--onair-ink)]/92 backdrop-blur-sm">
-                <div className="relative flex w-full items-center justify-between gap-4 px-5 py-3 sm:px-6 sm:py-4 lg:px-10">
+            <header className="fixed inset-x-0 top-0 z-40 bg-[var(--onair-ink)]/92 backdrop-blur-sm">
+                <div className="flex w-full items-center justify-between gap-4 px-5 py-3 sm:px-6 sm:py-4 lg:px-10">
                     <a href="#calendar" className="inline-flex shrink-0 items-center">
                         <img
                             src={deloitteLogoUrl}
@@ -104,30 +81,11 @@ export default function OnAirHome({
                             className="h-7 w-auto sm:h-9 lg:h-10"
                         />
                     </a>
-                    <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-6 text-sm text-white/85 lg:flex">
-                        {visibleNavLinks.map((link) => (
-                            <a
-                                key={link.href}
-                                href={link.href}
-                                className="transition hover:text-[var(--onair-green)]"
-                            >
-                                {link.label}
-                            </a>
-                        ))}
-                        {canAdmin || auth?.user?.is_admin ? (
-                            <Link
-                                href="/dashboard"
-                                className="text-[var(--onair-green)] hover:underline"
-                            >
-                                Admin
-                            </Link>
-                        ) : null}
-                    </nav>
                     <div className="flex shrink-0 items-center gap-3">
                         {canAdmin || auth?.user?.is_admin ? (
                             <Link
                                 href="/dashboard"
-                                className="text-sm text-[var(--onair-green)] lg:hidden"
+                                className="text-sm text-[var(--onair-green)]"
                             >
                                 Admin
                             </Link>
@@ -272,6 +230,8 @@ export default function OnAirHome({
                 id="calendar"
                 eyebrow="Countdown calendar"
                 title="Come back every day to find a new surprise."
+                flushTop
+                compactTop
             >
                 <AdventCalendar doors={adventDoors} previewMode={canAdmin} />
             </Section>
@@ -293,18 +253,26 @@ function Section({
     eyebrow,
     title,
     intro,
+    flushTop = false,
+    compactTop = false,
     children,
 }: {
     id: string;
     eyebrow: string;
     title: string;
     intro?: string;
+    flushTop?: boolean;
+    compactTop?: boolean;
     children: ReactNode;
 }) {
     return (
         <section
             id={id}
-            className="xmas-section relative z-10 scroll-mt-24 px-5 py-12 sm:px-6 sm:py-16 lg:px-10 lg:py-24"
+            className={`relative z-10 scroll-mt-24 px-5 sm:px-6 lg:px-10 ${
+                compactTop
+                    ? 'pt-4 pb-12 sm:pt-6 sm:pb-16 lg:pt-8 lg:pb-24'
+                    : 'py-12 sm:py-16 lg:py-24'
+            } ${flushTop ? '' : 'xmas-section'}`}
         >
             <div className="mx-auto max-w-6xl text-left">
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--onair-green)]">
