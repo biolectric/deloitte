@@ -38,14 +38,14 @@ class AdventDoorController extends Controller
             'body' => ['required', 'string', 'max:2000'],
             'cover' => ['nullable', 'file', 'max:20480', 'mimetypes:image/jpeg,image/png,image/webp,image/gif'],
             'remove_cover' => ['sometimes', 'boolean'],
-            'media' => ['nullable', 'file', 'max:102400', 'mimetypes:image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime'],
+            'media' => ['nullable', 'file', 'max:512000', 'mimetypes:image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime'],
             'remove_media' => ['sometimes', 'boolean'],
         ], [
             'cover.uploaded' => 'The cover image is too large for the server. Choose a smaller file.',
             'cover.max' => 'The cover image may be at most 20 MB.',
             'cover.mimetypes' => 'Cover must be an image (jpg, png, webp, gif).',
             'media.uploaded' => 'The surprise file is too large for the server. Choose a smaller file.',
-            'media.max' => 'The surprise file may be at most 100 MB.',
+            'media.max' => 'The surprise file may be at most 500 MB.',
             'media.mimetypes' => 'Surprise must be an image (jpg, png, webp, gif) or video (mp4, webm, mov).',
         ]);
 

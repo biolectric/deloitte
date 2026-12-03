@@ -26,11 +26,11 @@ class AnnouncementController extends Controller
     public function update(Request $request): RedirectResponse
     {
         $request->validate([
-            'video' => ['required', 'file', 'max:102400', 'mimetypes:video/mp4,video/webm,video/quicktime'],
+            'video' => ['required', 'file', 'max:512000', 'mimetypes:video/mp4,video/webm,video/quicktime'],
         ], [
             'video.required' => 'Choose a video file.',
             'video.uploaded' => 'The video is too large for the server. Choose a smaller file.',
-            'video.max' => 'The video may be at most 100 MB.',
+            'video.max' => 'The video may be at most 500 MB.',
             'video.mimetypes' => 'Only mp4, webm or mov is allowed.',
         ]);
 

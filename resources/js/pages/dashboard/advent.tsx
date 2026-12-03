@@ -63,6 +63,9 @@ function formatUnlockDate(value: string): string {
 }
 
 function AdventEditor({ door }: { door: AdventDoor }) {
+    const { errors } = usePage().props as {
+        errors?: Partial<Record<'title' | 'body' | 'cover' | 'media', string>>;
+    };
     const [title, setTitle] = useState(door.title);
     const [body, setBody] = useState(door.body);
     const [cover, setCover] = useState<File | null>(null);
@@ -71,6 +74,10 @@ function AdventEditor({ door }: { door: AdventDoor }) {
     const [removeMedia, setRemoveMedia] = useState(false);
     const [coverKey, setCoverKey] = useState(0);
     const [mediaKey, setMediaKey] = useState(0);
+    const [saving, setSaving] = useState(false);
+    const [activeErrors, setActiveErrors] = useState<Partial<
+        Record<'title' | 'body' | 'cover' | 'media', string>
+    >>({});
 
     useEffect(() => {
         setTitle(door.title);
@@ -81,35 +88,52 @@ function AdventEditor({ door }: { door: AdventDoor }) {
         setRemoveMedia(false);
         setCoverKey((key) => key + 1);
         setMediaKey((key) => key + 1);
+        setActiveErrors({});
     }, [door.title, door.body, door.cover_url, door.media_url, door.media_type]);
 
     function save(event: FormEvent) {
         event.preventDefault();
-        router.post(
-            `/dashboard/advent/${door.id}`,
-            {
-                title,
-                body,
-                cover,
-                media,
-                remove_cover: removeCover,
-                remove_media: removeMedia,
-                _method: 'put',
+        setSaving(true);
+        setActiveErrors({});
+
+        const payload: Record<string, unknown> = {
+            title,
+            body,
+            remove_cover: removeCover,
+            remove_media: removeMedia,
+            _method: 'put',
+        };
+
+        if (cover) {
+            payload.cover = cover;
+        }
+
+        if (media) {
+            payload.media = media;
+        }
+
+        router.post(`/dashboard/advent/${door.id}`, payload, {
+            forceFormData: true,
+            preserveScroll: true,
+            onSuccess: () => {
+                setCover(null);
+                setMedia(null);
+                setRemoveCover(false);
+                setRemoveMedia(false);
+                setCoverKey((key) => key + 1);
+                setMediaKey((key) => key + 1);
+                setActiveErrors({});
             },
-            {
-                forceFormData: true,
-                preserveScroll: true,
-                onSuccess: () => {
-                    setCover(null);
-                    setMedia(null);
-                    setRemoveCover(false);
-                    setRemoveMedia(false);
-                    setCoverKey((key) => key + 1);
-                    setMediaKey((key) => key + 1);
-                },
+            onError: (formErrors) => {
+                setActiveErrors(formErrors);
             },
-        );
+            onFinish: () => {
+                setSaving(false);
+            },
+        });
     }
+
+    const fieldErrors = { ...errors, ...activeErrors };
 
     const showCurrentCover = door.cover_url && !removeCover;
     const showCurrentMedia = door.media_url && !removeMedia;
@@ -127,12 +151,18 @@ function AdventEditor({ door }: { door: AdventDoor }) {
                 onChange={(event) => setTitle(event.target.value)}
                 className="mt-3 h-11 w-full rounded-md border border-input bg-transparent px-3"
             />
+            {fieldErrors.title ? (
+                <p className="mt-1 text-sm text-red-600 dark:text-red-300">{fieldErrors.title}</p>
+            ) : null}
             <textarea
                 value={body}
                 onChange={(event) => setBody(event.target.value)}
                 rows={3}
                 className="mt-3 w-full rounded-md border border-input bg-transparent px-3 py-2"
             />
+            {fieldErrors.body ? (
+                <p className="mt-1 text-sm text-red-600 dark:text-red-300">{fieldErrors.body}</p>
+            ) : null}
 
             <div className="mt-4 grid gap-4 lg:grid-cols-2">
                 <div className="space-y-3">
@@ -174,6 +204,9 @@ function AdventEditor({ door }: { door: AdventDoor }) {
                         }}
                         className="w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-primary file:px-3 file:py-1.5 file:text-primary-foreground"
                     />
+                    {fieldErrors.cover ? (
+                        <p className="text-sm text-red-600 dark:text-red-300">{fieldErrors.cover}</p>
+                    ) : null}
                 </div>
 
                 <div className="space-y-3">
@@ -181,7 +214,7 @@ function AdventEditor({ door }: { door: AdventDoor }) {
                         Surprise inside (image or video)
                     </p>
                     <p className="text-sm text-muted-foreground">
-                        Shown when someone opens the door.
+                        Shown when someone opens the door. Max 500 MB.
                     </p>
 
                     {showCurrentMedia ? (
@@ -190,6 +223,7 @@ function AdventEditor({ door }: { door: AdventDoor }) {
                                 <video
                                     className="aspect-video max-h-48 w-full object-contain"
                                     controls
+                                    playsInline
                                     src={door.media_url!}
                                 />
                             ) : (
@@ -225,14 +259,23 @@ function AdventEditor({ door }: { door: AdventDoor }) {
                         }}
                         className="w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-primary file:px-3 file:py-1.5 file:text-primary-foreground"
                     />
+                    {media ? (
+                        <p className="text-sm text-muted-foreground">
+                            Selected: {media.name} ({(media.size / (1024 * 1024)).toFixed(1)} MB)
+                        </p>
+                    ) : null}
+                    {fieldErrors.media ? (
+                        <p className="text-sm text-red-600 dark:text-red-300">{fieldErrors.media}</p>
+                    ) : null}
                 </div>
             </div>
 
             <button
                 type="submit"
-                className="mt-4 inline-flex h-10 items-center rounded-md border border-input px-4 text-sm hover:bg-muted"
+                disabled={saving}
+                className="mt-4 inline-flex h-10 items-center rounded-md border border-input px-4 text-sm hover:bg-muted disabled:opacity-60"
             >
-                Save
+                {saving ? 'Saving…' : 'Save'}
             </button>
         </form>
     );
