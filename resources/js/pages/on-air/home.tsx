@@ -75,10 +75,18 @@ export default function OnAirHome({
 
     // Flip to true to show song / message / nomination input sections again.
     const [showInputSections] = useState(false);
+    // Flip to true to bring back hero / live stream / chatbox after the show.
+    const [showShowSections] = useState(false);
 
-    const visibleNavLinks = showInputSections
-        ? navLinks
-        : navLinks.filter((link) => !inputSectionHrefs.has(link.href));
+    const visibleNavLinks = navLinks.filter((link) => {
+        if (!showInputSections && inputSectionHrefs.has(link.href)) {
+            return false;
+        }
+        if (!showShowSections && (link.href === '#update' || link.href === '#chatbox')) {
+            return false;
+        }
+        return true;
+    });
 
     return (
         <div className="on-air-page xmas-theme relative min-h-screen overflow-x-hidden bg-[var(--onair-ink)] text-white">
@@ -89,7 +97,7 @@ export default function OnAirHome({
 
             <header className="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-[var(--onair-ink)]/92 backdrop-blur-sm">
                 <div className="relative flex w-full items-center justify-between gap-4 px-5 py-3 sm:px-6 sm:py-4 lg:px-10">
-                    <a href="#hero" className="inline-flex shrink-0 items-center">
+                    <a href="#calendar" className="inline-flex shrink-0 items-center">
                         <img
                             src={deloitteLogoUrl}
                             alt="Deloitte"
@@ -135,87 +143,91 @@ export default function OnAirHome({
 
             <div className="h-16 sm:h-20 lg:h-24" aria-hidden />
 
-            <div className="relative z-10 flex min-h-[calc(100svh-4rem)] flex-col sm:min-h-[calc(100svh-5rem)] lg:min-h-[calc(100svh-6rem)]">
-                <section
-                    id="hero"
-                    className="relative flex flex-1 flex-col overflow-hidden scroll-mt-24"
-                >
-                    <div className="relative mx-auto grid w-full max-w-7xl flex-1 items-center gap-4 px-5 py-3 sm:gap-6 sm:px-6 sm:py-4 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-8 lg:px-10 lg:py-2">
-                        <div className="relative order-1 flex items-center justify-center lg:justify-start">
-                            <img
-                                src={logoUrl}
-                                alt="T&L Tune In"
-                                className="w-full max-w-[15rem] object-contain sm:max-w-sm lg:max-w-[26rem] xl:max-w-lg"
-                            />
-                        </div>
+            {showShowSections ? (
+                <div className="relative z-10 flex min-h-[calc(100svh-4rem)] flex-col sm:min-h-[calc(100svh-5rem)] lg:min-h-[calc(100svh-6rem)]">
+                    <section
+                        id="hero"
+                        className="relative flex flex-1 flex-col overflow-hidden scroll-mt-24"
+                    >
+                        <div className="relative mx-auto grid w-full max-w-7xl flex-1 items-center gap-4 px-5 py-3 sm:gap-6 sm:px-6 sm:py-4 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-8 lg:px-10 lg:py-2">
+                            <div className="relative order-1 flex items-center justify-center lg:justify-start">
+                                <img
+                                    src={logoUrl}
+                                    alt="T&L Tune In"
+                                    className="w-full max-w-[15rem] object-contain sm:max-w-sm lg:max-w-[26rem] xl:max-w-lg"
+                                />
+                            </div>
 
-                        <div className="order-2 min-w-0 text-left">
-                            <h1 className="text-3xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[3.25rem]">
-                                T&L Tune In
-                            </h1>
-                            <p className="font-accent mt-2 text-lg italic text-white/90 sm:mt-3 sm:text-2xl">
-                                The show has started — tune in.
-                            </p>
+                            <div className="order-2 min-w-0 text-left">
+                                <h1 className="text-3xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[3.25rem]">
+                                    T&L Tune In
+                                </h1>
+                                <p className="font-accent mt-2 text-lg italic text-white/90 sm:mt-3 sm:text-2xl">
+                                    The show has started — tune in.
+                                </p>
 
-                            <p className="mt-5 text-xs text-white/45 sm:mt-6">
-                                <span className="font-semibold tabular-nums text-[var(--onair-green)]">
-                                    {stats.submission_count}
-                                </span>{' '}
-                                submissions
-                                <span className="mx-2 text-white/25">·</span>
-                                <span className="font-semibold tabular-nums text-white">
-                                    {viewerCount}
-                                </span>{' '}
-                                watching
-                            </p>
-                        </div>
-                    </div>
-                </section>
-
-                {showInputSections ? (
-                    <section className="relative border-t border-white/10 px-5 py-4 sm:px-6 sm:py-5 lg:px-10 lg:py-6">
-                        <div className="mx-auto max-w-7xl text-left">
-                            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--onair-green)] lg:pl-6 xl:pl-8">
-                                Be part of the show
-                            </p>
-                            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-5 lg:grid-cols-4 lg:gap-0">
-                                {partOfShow.map((item, index) => (
-                                    <div
-                                        key={item.href}
-                                        className={`flex h-full flex-col items-start text-left lg:px-6 xl:px-8 ${
-                                            index > 0 ? 'lg:border-l lg:border-white/15' : ''
-                                        }`}
-                                    >
-                                        <p className="text-3xl font-bold leading-none text-[var(--onair-green)] sm:text-4xl">
-                                            {item.number}
-                                        </p>
-                                        <h2 className="mt-2 text-base font-semibold text-white sm:text-lg">
-                                            {item.title}
-                                        </h2>
-                                        <p className="mt-1.5 grow text-sm leading-relaxed text-white/60">
-                                            {item.body}
-                                        </p>
-                                        <a
-                                            href={item.href}
-                                            className="mt-3 inline-flex items-center justify-center border border-[var(--onair-green)] px-3 py-2 text-sm font-semibold text-[var(--onair-green)] transition hover:bg-[var(--onair-green)] hover:text-[var(--onair-ink)]"
-                                        >
-                                            {item.cta}
-                                        </a>
-                                    </div>
-                                ))}
+                                <p className="mt-5 text-xs text-white/45 sm:mt-6">
+                                    <span className="font-semibold tabular-nums text-[var(--onair-green)]">
+                                        {stats.submission_count}
+                                    </span>{' '}
+                                    submissions
+                                    <span className="mx-2 text-white/25">·</span>
+                                    <span className="font-semibold tabular-nums text-white">
+                                        {viewerCount}
+                                    </span>{' '}
+                                    watching
+                                </p>
                             </div>
                         </div>
                     </section>
-                ) : null}
-            </div>
 
-            <Section
-                id="update"
-                eyebrow="Live stream"
-                title="T&L Tune In — live"
-            >
-                <WinoPlayer />
-            </Section>
+                    {showInputSections ? (
+                        <section className="relative border-t border-white/10 px-5 py-4 sm:px-6 sm:py-5 lg:px-10 lg:py-6">
+                            <div className="mx-auto max-w-7xl text-left">
+                                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--onair-green)] lg:pl-6 xl:pl-8">
+                                    Be part of the show
+                                </p>
+                                <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-5 lg:grid-cols-4 lg:gap-0">
+                                    {partOfShow.map((item, index) => (
+                                        <div
+                                            key={item.href}
+                                            className={`flex h-full flex-col items-start text-left lg:px-6 xl:px-8 ${
+                                                index > 0 ? 'lg:border-l lg:border-white/15' : ''
+                                            }`}
+                                        >
+                                            <p className="text-3xl font-bold leading-none text-[var(--onair-green)] sm:text-4xl">
+                                                {item.number}
+                                            </p>
+                                            <h2 className="mt-2 text-base font-semibold text-white sm:text-lg">
+                                                {item.title}
+                                            </h2>
+                                            <p className="mt-1.5 grow text-sm leading-relaxed text-white/60">
+                                                {item.body}
+                                            </p>
+                                            <a
+                                                href={item.href}
+                                                className="mt-3 inline-flex items-center justify-center border border-[var(--onair-green)] px-3 py-2 text-sm font-semibold text-[var(--onair-green)] transition hover:bg-[var(--onair-green)] hover:text-[var(--onair-ink)]"
+                                            >
+                                                {item.cta}
+                                            </a>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </section>
+                    ) : null}
+                </div>
+            ) : null}
+
+            {showShowSections ? (
+                <Section
+                    id="update"
+                    eyebrow="Live stream"
+                    title="T&L Tune In — live"
+                >
+                    <WinoPlayer />
+                </Section>
+            ) : null}
 
             {showInputSections ? (
                 <>
@@ -246,13 +258,15 @@ export default function OnAirHome({
                 </>
             ) : null}
 
-            <Section
-                id="chatbox"
-                eyebrow="T&L Tune In Chatbox"
-                title="Request a song, send a message or guess what the Sound of T&L could be."
-            >
-                <ChatboxForm />
-            </Section>
+            {showShowSections ? (
+                <Section
+                    id="chatbox"
+                    eyebrow="T&L Tune In Chatbox"
+                    title="Request a song, send a message or guess what the Sound of T&L could be."
+                >
+                    <ChatboxForm />
+                </Section>
+            ) : null}
 
             <Section
                 id="calendar"
