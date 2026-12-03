@@ -62,4 +62,33 @@ class AdventDoor extends Model
 
         return Storage::disk('public')->url($this->media_path);
     }
+
+    /**
+     * Prefer the stored type, but fall back to the file extension so a video
+     * mis-tagged as "image" still renders in a <video> player.
+     */
+    public function resolvedMediaType(): ?string
+    {
+        if ($this->media_type === 'video' || $this->media_type === 'image') {
+            if ($this->media_type === 'image' && $this->media_path) {
+                $extension = strtolower(pathinfo($this->media_path, PATHINFO_EXTENSION));
+
+                if (in_array($extension, ['mp4', 'webm', 'mov', 'm4v', 'ogg'], true)) {
+                    return 'video';
+                }
+            }
+
+            return $this->media_type;
+        }
+
+        if (! $this->media_path) {
+            return null;
+        }
+
+        $extension = strtolower(pathinfo($this->media_path, PATHINFO_EXTENSION));
+
+        return in_array($extension, ['mp4', 'webm', 'mov', 'm4v', 'ogg'], true)
+            ? 'video'
+            : 'image';
+    }
 }

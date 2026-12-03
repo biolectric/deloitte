@@ -39,7 +39,7 @@ class HomeController extends Controller
                         'title' => $door->title,
                         'body' => $door->body,
                         'cover_url' => $door->coverUrl(),
-                        'media_type' => $door->media_type,
+                        'media_type' => $door->resolvedMediaType(),
                         'media_url' => $door->mediaUrl(),
                         'unlock_date' => $door->unlock_date->toDateString(),
                         'unlocked' => $canAdmin || $dateUnlocked,

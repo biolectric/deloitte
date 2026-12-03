@@ -24,7 +24,7 @@ class AdventDoorController extends Controller
                     'title' => $door->title,
                     'body' => $door->body,
                     'cover_url' => $door->coverUrl(),
-                    'media_type' => $door->media_type,
+                    'media_type' => $door->resolvedMediaType(),
                     'media_url' => $door->mediaUrl(),
                     'unlock_date' => $door->unlock_date->toDateString(),
                 ]),
@@ -78,7 +78,11 @@ class AdventDoorController extends Controller
 
             $file = $request->file('media');
             $mime = $file->getMimeType() ?? '';
-            $adventDoor->media_type = str_starts_with($mime, 'video/') ? 'video' : 'image';
+            $extension = strtolower($file->getClientOriginalExtension());
+            $adventDoor->media_type = str_starts_with($mime, 'video/')
+                || in_array($extension, ['mp4', 'webm', 'mov', 'm4v'], true)
+                ? 'video'
+                : 'image';
             $adventDoor->media_path = $file->store('advent', 'public');
         }
 

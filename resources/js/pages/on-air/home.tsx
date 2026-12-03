@@ -2,12 +2,12 @@ import { Head, Link, usePage } from '@inertiajs/react';
 import { useState, type ReactNode } from 'react';
 
 import { AdventCalendar } from '@/components/on-air/AdventCalendar';
-import { AnnouncementPlayer } from '@/components/on-air/AnnouncementPlayer';
 import { ChatboxForm } from '@/components/on-air/ChatboxForm';
 import { FestiveAtmosphere } from '@/components/on-air/FestiveAtmosphere';
 import { MessageForm } from '@/components/on-air/MessageForm';
 import { NominationForm } from '@/components/on-air/NominationForm';
 import { SongForm } from '@/components/on-air/SongForm';
+import { WinoPlayer } from '@/components/on-air/WinoPlayer';
 import { deloitteLogoUrl, legalLogoUrl, logoUrl } from '@/lib/brand';
 import type { AdventDoorItem, OnAirStats } from '@/types/on-air';
 
@@ -54,7 +54,6 @@ const partOfShow = [
 export default function OnAirHome({
     stats,
     viewerCount,
-    announcementVideoUrl,
     adventDoors,
     canAdmin,
 }: Props) {
@@ -232,7 +231,7 @@ export default function OnAirHome({
                 eyebrow="Message from our host"
                 title="A message from Marcel Vanthilt"
             >
-                <AnnouncementPlayer url={announcementVideoUrl} />
+                <WinoPlayer />
             </Section>
 
             <footer className="relative z-10 border-t border-[var(--onair-green)]/15 px-6 py-10 text-sm text-white/40 lg:px-10">

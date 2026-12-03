@@ -1,12 +1,11 @@
-const WINO_EMBED_SRC =
-    'https://vimeo.com/event/6374266/embed/37bd2c95d9/interaction';
+const VIMEO_EMBED_SRC = 'https://player.vimeo.com/video/1251303724?h=aac3eb6114';
 
 export function WinoPlayer() {
     return (
         <div className="relative w-full overflow-hidden border border-white/10 bg-black/40 pt-[56.25%]">
             <iframe
-                src={WINO_EMBED_SRC}
-                title="T&L Tune In live stream"
+                src={VIMEO_EMBED_SRC}
+                title="A message from Marcel Vanthilt"
                 allow="autoplay; fullscreen; picture-in-picture; encrypted-media; web-share"
                 referrerPolicy="strict-origin-when-cross-origin"
                 allowFullScreen
