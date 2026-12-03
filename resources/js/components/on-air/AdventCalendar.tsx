@@ -37,11 +37,15 @@ export function AdventCalendar({ doors, previewMode = false }: Props) {
                             key={door.id}
                             type="button"
                             disabled={!door.unlocked}
-                            onClick={() => setOpenDay(door.day)}
-                            className={`relative aspect-square overflow-hidden border text-left transition ${
+                            onClick={() => {
+                                if (door.unlocked) {
+                                    setOpenDay(door.day);
+                                }
+                            }}
+                            className={`relative aspect-square overflow-hidden border text-left text-white transition ${
                                 door.unlocked
-                                    ? 'border-[var(--onair-green)]/50 bg-[var(--onair-green)]/10 text-white hover:border-[var(--onair-green)]'
-                                    : 'cursor-not-allowed border-white/10 bg-black/30 text-white/25'
+                                    ? 'border-[var(--onair-green)]/50 bg-[var(--onair-green)]/10 hover:border-[var(--onair-green)]'
+                                    : 'cursor-not-allowed border-white/15 bg-black/30'
                             }`}
                         >
                             {showCover ? (
@@ -49,11 +53,14 @@ export function AdventCalendar({ doors, previewMode = false }: Props) {
                                     <img
                                         src={door.cover_url!}
                                         alt=""
-                                        className={`absolute inset-0 size-full object-cover ${
-                                            door.unlocked ? '' : 'opacity-40 grayscale'
-                                        }`}
+                                        className="absolute inset-0 size-full object-cover"
                                     />
-                                    <span className="absolute inset-0 bg-black/45" aria-hidden />
+                                    <span
+                                        className={`absolute inset-0 ${
+                                            door.unlocked ? 'bg-black/45' : 'bg-black/35'
+                                        }`}
+                                        aria-hidden
+                                    />
                                 </>
                             ) : null}
 
@@ -65,7 +72,11 @@ export function AdventCalendar({ doors, previewMode = false }: Props) {
                                     <span className="mt-auto block truncate text-[0.65rem] uppercase tracking-wider text-white/80 drop-shadow-sm">
                                         {isPreviewOnly ? 'preview' : 'open'}
                                     </span>
-                                ) : null}
+                                ) : (
+                                    <span className="mt-auto block truncate text-[0.65rem] uppercase tracking-wider text-white/55 drop-shadow-sm">
+                                        locked
+                                    </span>
+                                )}
                             </span>
                         </button>
                     );
